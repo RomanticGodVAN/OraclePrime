@@ -8,8 +8,8 @@ OraclePrime takes an image of one oracle bone glyph and proposes a modern Chines
 
 | Artifact | Contents | Download |
 | --- | --- | --- |
-| OraclePrime-7B | Merged BF16 reasoning weights, processor and ConvNeXt classifier | [Hugging Face model](https://huggingface.co/van-jinp/OraclePrime-7B) |
-| EVOBC training subset | 80,767 pretraining records and 72,014 unique images in a 188 MiB ZIP | [Hugging Face dataset](https://huggingface.co/datasets/van-jinp/OraclePrime-Training-Subset) |
+| OraclePrime-7B | Merged BF16 reasoning weights, processor and ConvNeXt classifier | [Hugging Face model](https://huggingface.co/van-jinp/OraclePrime-7B/tree/cf78dd198fafb960c318f2ebc5fbf0684e407149) |
+| EVOBC training subset | 80,767 pretraining records and 72,014 unique images in a 188 MiB ZIP | [Hugging Face dataset](https://huggingface.co/datasets/van-jinp/OraclePrime-Training-Subset/tree/090f7b277706b8ea67787dbd4e977c11aedd8c2e) |
 
 ## Quick start
 
@@ -21,7 +21,8 @@ source .venv/bin/activate
 python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -e . -r requirements.txt
 
-hf download van-jinp/OraclePrime-7B --local-dir weights/oracleprime-7b
+hf download van-jinp/OraclePrime-7B --revision cf78dd198fafb960c318f2ebc5fbf0684e407149 \
+  --local-dir weights/oracleprime-7b
 python inference/predict.py --model-dir weights/oracleprime-7b --image /path/to/glyph.png
 ```
 
@@ -30,8 +31,9 @@ The command prints one JSON object. `candidate` is the classifier's top predicti
 ## Training data
 
 ```bash
-hf download van-jinp/OraclePrime-Training-Subset --repo-type dataset \
-  EVOBC-training-subset.zip --local-dir datasets
+hf download van-jinp/OraclePrime-Training-Subset EVOBC-training-subset.zip \
+  --repo-type dataset --revision 090f7b277706b8ea67787dbd4e977c11aedd8c2e \
+  --local-dir datasets
 unzip datasets/EVOBC-training-subset.zip -d datasets/evobc-subset
 ```
 
