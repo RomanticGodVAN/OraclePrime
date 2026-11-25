@@ -2,7 +2,7 @@
 
 **A multi-task multimodal reasoning framework for oracle bone character interpretation**
 
-OraclePrime takes an image of one oracle bone glyph and proposes a modern Chinese character, with an analysis of the glyph and its possible evolution. A ConvNeXt V2 classifier supplies the initial candidate to a Qwen2.5-VL-7B reasoning model trained with multi-task pretraining, supervised fine-tuning and GRPO. [Paper PDF](https://scis.scichina.com/cn/2026/SSI-2025-0551.pdf)
+OraclePrime takes an image of one oracle bone glyph and proposes a modern Chinese character, with an analysis of the glyph and its possible evolution. A ConvNeXt V2 classifier supplies the initial candidate to a Qwen2.5-VL-7B reasoning model trained with multi-task pretraining, supervised fine-tuning and GRPO. [Paper PDF](https://scis.scichina.com/cn/2026/SSI-2025-0551.pdf) [Paper Citation](https://www.sciengine.com/SSI/doi/10.1360/SSI-2025-0551)
 
 ## Model and data
 
