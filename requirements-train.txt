@@ -1,0 +1,4 @@
+-r requirements.txt
+deepspeed==0.17.6
+trl==0.23.0
+peft==0.17.1

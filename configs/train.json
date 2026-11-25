@@ -1,0 +1,123 @@
+{
+  "common": {
+    "model_type": "qwen2_5_vl",
+    "use_hf": true,
+    "torch_dtype": "bfloat16",
+    "seed": 42,
+    "data_seed": 42,
+    "max_length": 8192,
+    "learning_rate": 1e-05,
+    "warmup_ratio": 0.05,
+    "logging_steps": 5,
+    "save_total_limit": 2,
+    "deepspeed": "zero3_offload",
+    "report_to": "none",
+    "save_safetensors": true,
+    "freeze_vit": true,
+    "freeze_aligner": true
+  },
+  "sft_common": {
+    "split_dataset_ratio": 0.01,
+    "truncation_strategy": "delete",
+    "train_type": "custom",
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "per_device_train_batch_size": 4,
+    "per_device_eval_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "eval_steps": 100,
+    "save_steps": 100,
+    "save_only_model": true,
+    "dataloader_num_workers": 8,
+    "dataset_num_proc": 8,
+    "num_train_epochs": 1
+  },
+  "stages": {
+    "pt-perception": {
+      "datasets": [
+        "splits/train/hanzi_modern_recognition_pretrain_train.json",
+        "splits/train/hanzi_radical_recognition_pretrain_train.json"
+      ],
+      "args": {
+        "use_chat_template": false,
+        "loss_scale": "all",
+        "vit_lr": 1e-05,
+        "aligner_lr": 1e-05
+      }
+    },
+    "pt-cross-script": {
+      "datasets": [
+        "splits/train/ancient_bi_recognition_pretrain_train.json",
+        "splits/train/ancient_cs_recognition_pretrain_train.json",
+        "splits/train/ancient_ss2_recognition_pretrain_train.json",
+        "splits/train/ancient_wsc_recognition_pretrain_train.json",
+        "splits/train/hanzi_period_recognition_pretrain_train.json"
+      ],
+      "args": {
+        "vit_lr": 1e-05,
+        "aligner_lr": 1e-05
+      }
+    },
+    "pt-interpretation": {
+      "datasets": [
+        "splits/train/oracle_evolution_text_pretrain_train.json",
+        "splits/train/oracle_pictographic_description_pretrain_train.json",
+        "splits/train/oracle_dictionary_text_pretrain_train.json"
+      ],
+      "args": {
+        "num_train_epochs": 5,
+        "vit_lr": 1e-05,
+        "aligner_lr": 1e-05
+      }
+    },
+    "sft": {
+      "datasets": [
+        "splits/train/oracle_single_reasoning_sft_train.json"
+      ],
+      "args": {
+        "train_type": "full",
+        "num_train_epochs": 15,
+        "save_steps": 10
+      }
+    },
+    "grpo": {
+      "datasets": [
+        "splits/train/oracle_single_reasoning_grpo_train.json"
+      ],
+      "args": {
+        "rlhf_type": "grpo",
+        "train_type": "lora",
+        "lora_rank": 8,
+        "lora_alpha": 32,
+        "target_modules": "all-linear",
+        "max_length": 4096,
+        "max_completion_length": 4096,
+        "truncation_strategy": "left",
+        "loss_scale": "last_round",
+        "split_dataset_ratio": 0.0,
+        "num_train_epochs": 1,
+        "num_generations": 4,
+        "per_device_train_batch_size": 1,
+        "per_device_eval_batch_size": 1,
+        "gradient_accumulation_steps": 1,
+        "eval_steps": 10,
+        "save_steps": 10,
+        "save_only_model": false,
+        "dataloader_num_workers": 4,
+        "dataset_num_proc": 4,
+        "beta": 0.04,
+        "temperature": 0.9,
+        "top_p": 0.9,
+        "top_k": 50,
+        "use_vllm": false,
+        "log_completions": false,
+        "reward_funcs": [
+          "mmobc_format",
+          "mmobc_chain_length",
+          "mmobc_semantic",
+          "mmobc_result"
+        ]
+      }
+    }
+  }
+}
